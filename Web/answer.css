@@ -1,0 +1,185 @@
+:root {
+  --text: #1d1d1f;
+  --secondary: #6e6e73;
+  --border: rgba(0, 0, 0, 0.12);
+  --code-bg: rgba(0, 0, 0, 0.055);
+  --accent: #0a84ff;
+  --quote-bg: rgba(10, 132, 255, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f2f2f7;
+    --secondary: #a1a1a6;
+    --border: rgba(255, 255, 255, 0.15);
+    --code-bg: rgba(255, 255, 255, 0.09);
+    --accent: #4da3ff;
+    --quote-bg: rgba(77, 163, 255, 0.10);
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  /* 高度由 SwiftUI 按正文量出来自适应，页面自身永远不滚：滚轮全部留给外层 ScrollView */
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+#content {
+  padding: 2px 4px 14px 2px;
+}
+
+#content > :first-child {
+  margin-top: 0;
+}
+
+#content > :last-child {
+  margin-bottom: 0;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 16px 0 8px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+h1 { font-size: 16px; }
+h2 { font-size: 15px; }
+h3 { font-size: 14px; }
+h4, h5, h6 { font-size: 13.5px; }
+
+ul, ol {
+  margin: 0 0 10px;
+  padding-left: 1.45em;
+}
+
+li {
+  margin: 3px 0;
+}
+
+li > p {
+  margin: 4px 0;
+}
+
+strong {
+  font-weight: 650;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.92em;
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+  overflow-x: auto;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+blockquote {
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--quote-bg);
+  border-radius: 0 6px 6px 0;
+  color: var(--text);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+
+/* KaTeX 公式 */
+.math-inline .katex {
+  font-size: 1.06em;
+}
+
+.math-display {
+  margin: 8px 0 10px;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.math-display .katex-display {
+  margin: 0;
+}
+
+.math-display .katex {
+  font-size: 1.12em;
+}
+
+.katex .katex-html {
+  white-space: nowrap;
+}
+
+/* 渲染失败时的兜底：显示 LaTeX 原文 */
+.math-error {
+  color: #ff453a;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+::selection {
+  background: rgba(10, 132, 255, 0.25);
+}

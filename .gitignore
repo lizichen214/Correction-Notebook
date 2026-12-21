@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+.swiftpm/
+.build/
+
+# 本地工具 / 个人数据（不在仓库中）
+.workbuddy/
+dist/
+*.dmg
