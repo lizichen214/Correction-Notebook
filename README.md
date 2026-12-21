@@ -4,6 +4,12 @@
 
 > 状态：v4.3.2（build 55）· SwiftUI + SwiftData · macOS 15.0+
 
+## 下载（免编译）
+
+已发布版本见 [Releases](https://github.com/lizichen214/Correction-Notebook/releases)：下载 `.dmg`，打开后把 `Correction Notebook` 拖进「应用程序」。
+
+> 说明：本地构建为 ad-hoc 签名（未做 Apple 公证）。首次打开请在「应用程序」中**右键 → 打开**；若系统仍提示已损坏，可在终端执行 `xattr -dr com.apple.quarantine "/Applications/Correction Notebook.app"`。需要 macOS 15.0 或更新版本。
+
 ## 功能概览
 
 - **错题管理**
