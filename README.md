@@ -96,4 +96,4 @@ correction notebook.xcodeproj/   Xcode 工程
 
 ## 许可
 
-本项目以 MIT License 发布，详见 [LICENSE](LICENSE)。
+本项目以自定义许可发布：在 MIT License 基础上追加**禁止商业使用**条款（允许个人、教育、学术等非商业用途；禁止出售、付费服务、商业产品集成等），全文见 [LICENSE](LICENSE)。第三方组件（KaTeX、marked）仍按其各自的 MIT License 授权。
