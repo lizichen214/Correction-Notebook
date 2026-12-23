@@ -10,6 +10,8 @@
 
 > 说明：本地构建为 ad-hoc 签名（未做 Apple 公证）。首次打开请在「应用程序」中**右键 → 打开**；若系统仍提示已损坏，可在终端执行 `xattr -dr com.apple.quarantine "/Applications/Correction Notebook.app"`。需要 macOS 15.0 或更新版本。
 
+**使用手册（PDF，13 页，带截图）**：[docs/Correction-Notebook-4.3.2-使用手册.pdf](docs/Correction-Notebook-4.3.2-使用手册.pdf)（也可在 [Releases](https://github.com/lizichen214/Correction-Notebook/releases/tag/v4.3.2) 的 Assets 里下载）。
+
 ## 功能概览
 
 - **错题管理**
