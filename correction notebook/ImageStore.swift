@@ -31,6 +31,17 @@ enum ImageStore {
         }
     }
 
+    /// 删除图片目录里没有任何题目引用的文件（清理以前漏删的孤儿图）。只动 .jpg，返回删掉的数量。
+    @discardableResult
+    static func deleteOrphans(keeping names: Set<String>) -> Int {
+        guard let files = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return 0 }
+        var removed = 0
+        for url in files where url.pathExtension.lowercased() == "jpg" && !names.contains(url.lastPathComponent) {
+            if (try? FileManager.default.removeItem(at: url)) != nil { removed += 1 }
+        }
+        return removed
+    }
+
     /// 读取图片并压缩为 JPEG，缩小体积。
     static func jpegData(from url: URL) -> Data? {
         guard let image = NSImage(contentsOf: url),

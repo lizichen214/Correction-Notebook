@@ -23,6 +23,12 @@ struct CorrectionNotebookApp: App {
         } catch {
             fatalError("无法初始化数据存储：\(error)")
         }
+        // 清理没有任何题目引用的孤儿图片（点 ✗ 移除的新图漏删 / 异常退出留下的文件）
+        if let mistakes = try? container.mainContext.fetch(FetchDescriptor<Mistake>()) {
+            let referenced = Set(mistakes.flatMap(\.imageFileNames))
+            let removed = ImageStore.deleteOrphans(keeping: referenced)
+            if removed > 0 { print("已清理 \(removed) 张无题目的图片") }
+        }
     }
 
     var body: some Scene {

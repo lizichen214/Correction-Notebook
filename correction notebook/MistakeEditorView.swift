@@ -35,6 +35,9 @@ struct MistakeEditorView: View {
     @State private var chapterIDs: Set<UUID>
     // 图片
     @State private var imageFileNames: [String]
+    /// 本次编辑中新存进磁盘的图片文件名。移除时立刻删文件；取消编辑时也删它们。
+    /// （已有题目的旧图不在此列：取消编辑不该动它们，保存时才删被移出的旧图。）
+    @State private var addedImageNames: Set<String> = []
     @State private var showingImporter = false
     @State private var showingSubjectPicker = false
     // AI 自动归类章节
@@ -826,7 +829,7 @@ struct MistakeEditorView: View {
                     .frame(width: 88, height: 88)
             }
             Button {
-                imageFileNames.removeAll { $0 == name }
+                removeImage(name)
             } label: {
                 Image(systemName: "xmark.circle.fill")
                     .foregroundStyle(.white, .black.opacity(0.6))
@@ -858,6 +861,16 @@ struct MistakeEditorView: View {
 
     // MARK: - 行为
 
+    /// 点缩略图上的 ✗：
+    /// - 本次新加的图 → 立刻删磁盘文件，别留孤儿；
+    /// - 题目原有的图 → 只从列表移除，保存时再删（取消编辑就还在）。
+    private func removeImage(_ name: String) {
+        imageFileNames.removeAll { $0 == name }
+        if addedImageNames.remove(name) != nil {
+            ImageStore.delete([name])
+        }
+    }
+
     private func toggleCorrect(_ i: Int) {
         if correctOptions.contains(i) { correctOptions.remove(i) } else { correctOptions.insert(i) }
     }
@@ -879,7 +892,9 @@ struct MistakeEditorView: View {
                 let accessed = url.startAccessingSecurityScopedResource()
                 defer { if accessed { url.stopAccessingSecurityScopedResource() } }
                 if let data = ImageStore.jpegData(from: url) {
-                    imageFileNames.append(ImageStore.save(data: data))
+                    let name = ImageStore.save(data: data)
+                    imageFileNames.append(name)
+                    addedImageNames.insert(name)
                 }
             }
         case .failure(let error):
@@ -945,15 +960,18 @@ struct MistakeEditorView: View {
             context.insert(m)
         }
         try? context.save()
+        addedImageNames = []       // 已保存 → 新图归题目所有，不再是「本次编辑的临时图」
         aiCreatedIDs = []          // 已保存 → 这些新章节就归题目所有了，别再被撤销逻辑带走
         NotificationCenter.default.post(name: .mistakeDidSave, object: nil)
         dismiss()
     }
 
     private func cancel() {
-        if mistake == nil {
-            ImageStore.delete(imageFileNames)
-        }
+        // 新题：本次会话添加的全部图片；改题：只删本次新加、还没保存的图片（原有图保持不动）
+        var toDelete = addedImageNames
+        if mistake == nil { toDelete.formUnion(imageFileNames) }
+        if !toDelete.isEmpty { ImageStore.delete(Array(toDelete)) }
+        addedImageNames = []
         // 归类时顺手新建的章节不该留在库里（界面上没保存的编辑一律不算数）
         if !aiCreatedIDs.isEmpty {
             discardCreatedChapters()
