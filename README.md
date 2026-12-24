@@ -2,7 +2,7 @@
 
 一个面向中学生的 macOS 原生错题本：题目录入与图片管理、教材练习册章节归类、间隔复习与考前突击、PDF 导出，以及可选的 AI 辅助（解题、追问、OCR、自动归类）。数据全部保存在本机，不依赖任何账号或云服务。
 
-> 状态：v4.3.2（build 55）· SwiftUI + SwiftData · macOS 15.0+
+> 状态：v4.3.3（build 56）· SwiftUI + SwiftData · macOS 15.0+
 
 ## 下载（免编译）
 
