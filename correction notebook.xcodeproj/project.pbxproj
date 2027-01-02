@@ -260,7 +260,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 62;
+				CURRENT_PROJECT_VERSION = 63;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
@@ -279,7 +279,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 5.2.3;
+				MARKETING_VERSION = 5.2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.TBPN5196.correction-notebook";
 				PRODUCT_NAME = "Correction Notebook";
 				OTHER_SWIFT_FLAGS = "$(inherited) -disable-sandbox";
@@ -303,7 +303,7 @@
 				CODE_SIGN_ENTITLEMENTS = "correction notebook/Release.entitlements";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				DEPLOYMENT_POSTPROCESSING = YES;
-				CURRENT_PROJECT_VERSION = 62;
+				CURRENT_PROJECT_VERSION = 63;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
@@ -322,7 +322,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 5.2.3;
+				MARKETING_VERSION = 5.2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.TBPN5196.correction-notebook";
 				PRODUCT_NAME = "Correction Notebook";
 				OTHER_SWIFT_FLAGS = "$(inherited) -disable-sandbox";

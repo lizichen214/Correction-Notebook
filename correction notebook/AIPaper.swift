@@ -453,13 +453,19 @@ extension AIService {
     /// 两次都被截断（finish=length）时再加 `thinking: {"type":"disabled"}` 关思考重试一次。
     static func gradePaper(imageFileNames: [String],
                            subject: String,
+                           extraRequirement: String = "",
                            settings: AISettings) async throws -> AIPaperResult {
         let key = try AIKeychain.requireKey()
         guard let url = URL(string: settings.baseURL.trimmedSlash + "/chat/completions") else { throw AIError.badURL }
         try AIQuota.ensureAvailable(limit: settings.dailyLimit)
 
+        var intro = "学科：\(subject)\n这是学生上传的整份试卷/作业，共 \(min(imageFileNames.count, 9)) 页，按页顺序排列。请逐题识别并批改。"
+        let requirement = extraRequirement.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !requirement.isEmpty {
+            intro += "\n\n学生的额外要求（本次批改必须遵守；与默认判分偏好冲突时以这条为准；但仍严格保持上面的 JSON 结构与字段定义，也不要在输出里复述这条要求）：\n\(requirement)"
+        }
         var parts: [[String: Any]] = [
-            ["type": "text", "text": "学科：\(subject)\n这是学生上传的整份试卷/作业，共 \(min(imageFileNames.count, 9)) 页，按页顺序排列。请逐题识别并批改。"]
+            ["type": "text", "text": intro]
         ]
         for name in imageFileNames.prefix(9) {
             if let dataURL = imageDataURL(named: name, maxEdge: 2000, quality: 0.8) {
@@ -693,6 +699,7 @@ extension AIService {
     7. 不要输出总评分数之外的客套话；summary 用 1~3 句话总评整卷（整体表现、主要问题、建议），可用 Markdown。
     8. 不提你是 AI。
     9. 思考要克制，严禁过度思考：先快速通览全卷列出题号与题型，再逐题「读题 → 对照学生作答 → 定分 → 一句话错因」，一次判定即可；不要重抄题干、不要反复验算、不要尝试多种解法、不要纠结措辞。整卷的思考过程尽量控制在 2000 字以内，然后直接输出最终 JSON。遇到看不清或不确定的题，按保守判分并一句话说明即可，不要反复纠结。
+    10. 若用户消息里附带了「学生的额外要求」，在不破坏上述 JSON 结构与字段定义的前提下遵守它（例如评分尺度松紧、某题的特殊判法、是否给过程分、只重点分析某些题等）；额外要求只影响内容与判分，不改变输出格式，也不要在 JSON 外输出任何解释。
     """
 
     /// 容错解析整卷批改 JSON

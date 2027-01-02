@@ -20,6 +20,8 @@ struct PaperGradingView: View {
     @State private var draftSubject = "数学"
     @State private var draftSourceType: SourceType = .homework
     @State private var draftDate = Date()
+    /// 给 AI 的额外要求（选填，只用于本次整卷批改）
+    @State private var draftRequirement = ""
     @State private var showingImporter = false
     @State private var showingSubjectPicker = false
 
@@ -390,6 +392,41 @@ struct PaperGradingView: View {
                 .background(Color.secondary.opacity(0.04))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
 
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 6) {
+                        Text("给 AI 的额外要求").font(.headline)
+                        Text("选填").font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                    }
+                    ZStack(alignment: .topLeading) {
+                        if draftRequirement.isEmpty {
+                            Text("例如：作文按中考评分标准；第 18 题只写答案不给过程分；这次只看错题，对题不用分析……")
+                                .font(.body)
+                                .foregroundStyle(.tertiary)
+                                .padding(.top, 8)
+                                .padding(.leading, 5)
+                                .allowsHitTesting(false)
+                        }
+                        TextEditor(text: $draftRequirement)
+                            .font(.body)
+                            .frame(minHeight: 64, maxHeight: 96)
+                            .scrollContentBackground(.hidden)
+                    }
+                    .padding(6)
+                    .background(Color.secondary.opacity(0.05))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(Color.secondary.opacity(0.18), lineWidth: 0.8)
+                    )
+                    Text("会随这次批改一起发给 AI（只影响判分/分析，不改变输出格式）；批改成功后自动清空。")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(14)
+                .background(Color.secondary.opacity(0.04))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+
                 HStack(spacing: 10) {
                     Button {
                         startGrading()
@@ -478,11 +515,15 @@ struct PaperGradingView: View {
         let titleInput = draftTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let sourceType = draftSourceType
         let date = draftDate
+        let requirement = draftRequirement.trimmingCharacters(in: .whitespacesAndNewlines)
 
         Task { @MainActor in
             defer { grading = false }
             do {
-                let result = try await AIService.gradePaper(imageFileNames: images, subject: subject, settings: settings)
+                let result = try await AIService.gradePaper(imageFileNames: images,
+                                                            subject: subject,
+                                                            extraRequirement: requirement,
+                                                            settings: settings)
                 let payloadData = try JSONEncoder().encode(result.payload)
                 guard let payloadJSON = String(data: payloadData, encoding: .utf8) else {
                     gradeError = "批改结果编码失败，请重试。"
@@ -503,6 +544,7 @@ struct PaperGradingView: View {
                 // 图片所有权转给记录，草稿清空
                 draftImages = []
                 draftTitle = ""
+                draftRequirement = ""
                 gradeError = nil
                 selectedPaperID = paper.id
                 mode = .existing
